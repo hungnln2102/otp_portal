@@ -93,12 +93,16 @@ export async function fetchAdobeOtp(email: string): Promise<ApiResponse & { otp?
 }
 
 export async function fetchNetflixHousehold(
-  email: string
+  email: string,
+  orderCode: string
 ): Promise<ApiResponse & { link?: string; sent_time?: string; extra_fields?: Array<{ key: string; value: string; label: string }> }> {
   const res = await fetch("/api/public/otp/netflix/household", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim() }),
+    body: JSON.stringify({
+      email: email.trim(),
+      order_code: orderCode.trim(),
+    }),
   });
   const data = await res.json();
   const link = data.link || data.data?.link || data.extra_fields?.find((f: any) => f.key === "netflix_link")?.value || null;
@@ -110,22 +114,50 @@ export async function fetchNetflixHousehold(
   };
 }
 
-export async function fetchNetflixSixDigit(email: string): Promise<ApiResponse & { code?: string }> {
+export async function fetchNetflixSixDigit(
+  email: string,
+  orderCode: string
+): Promise<ApiResponse & { code?: string }> {
   const res = await fetch("/api/public/otp/netflix/six-digit", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim() }),
+    body: JSON.stringify({
+      email: email.trim(),
+      order_code: orderCode.trim(),
+    }),
   });
   return res.json();
 }
 
 export async function fetchNetflixLoginOtp(
-  email: string
+  email: string,
+  orderCode: string
 ): Promise<ApiResponse & { code?: string; subject?: string; from?: string; date?: string }> {
   const res = await fetch("/api/public/otp/netflix/login-otp", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim() }),
+    body: JSON.stringify({
+      email: email.trim(),
+      order_code: orderCode.trim(),
+    }),
+  });
+  return res.json();
+}
+
+export interface NetflixAccountResult {
+  username: string;
+  password: string;
+  slot?: string | null;
+}
+
+export async function fetchNetflixAccount(
+  email: string,
+  orderCode: string,
+): Promise<ApiResponse & { account?: NetflixAccountResult }> {
+  const res = await fetch("/api/public/otp/netflix/account", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email.trim(), order_code: orderCode.trim() }),
   });
   return res.json();
 }

@@ -12,13 +12,18 @@ import {
   CheckCircle2,
   Wifi,
   ShieldCheck,
+  KeyRound,
+  User,
+  ReceiptText,
 } from "lucide-react";
 import { NetflixSubForm, HouseholdResult, OtpResult } from "../../../types/otp";
 import {
   OTP_OPERATION_ERROR,
+  NetflixAccountResult,
   fetchNetflixHousehold,
   fetchNetflixSixDigit,
   fetchNetflixLoginOtp,
+  fetchNetflixAccount,
 } from "../../../services/otpService";
 import { OtpPinDisplay } from "../../../components/OtpPinDisplay";
 import { OtpEntryWaitBanner } from "../../../components/OtpEntryWaitBanner";
@@ -47,23 +52,62 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
   const [localNetflixIndex, setLocalNetflixIndex] = useState<NetflixSubForm>(0); // Default: Hộ gia đình
   const netflixIndex: NetflixSubForm = activeSubTab ?? localNetflixIndex;
   const setNetflixIndex = (next: NetflixSubForm) => {
+    if (loading) return;
+    setAccountData(null);
     setLocalNetflixIndex(next);
     onSubTabChange?.(next);
   };
   const [netflixEmail, setNetflixEmail] = useState("");
+  const [netflixOrderCode, setNetflixOrderCode] = useState("");
   const [loading, setLoading] = useState(false);
 
   const [householdData, setHouseholdData] = useState<HouseholdResult | null>(null);
   const [sixDigitData, setSixDigitData] = useState<string | null>(null);
   const [otpData, setOtpData] = useState<OtpResult | null>(null);
+  const [accountData, setAccountData] = useState<NetflixAccountResult | null>(null);
   const isEntryLocked = entryWaitSeconds > 0;
+  const isPasswordTab = netflixIndex === 3;
 
   const handleAction = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+    const account = netflixEmail.trim();
+    const orderCode = netflixOrderCode.trim();
+
+    if (isPasswordTab) {
+      if (!account) {
+        showToast("error", "Vui lòng nhập tài khoản Netflix!");
+        return;
+      }
+      if (!orderCode) {
+        showToast("error", "Vui lòng nhập mã đơn hàng!");
+        return;
+      }
+      setLoading(true);
+      try {
+        setAccountData(null);
+        const res = await fetchNetflixAccount(account, orderCode);
+        if (res.success && res.account?.username && res.account.password) {
+          setAccountData(res.account);
+          showToast("success", "Đã lấy thông tin Netflix thành công!");
+        } else {
+          showToast("error", OTP_OPERATION_ERROR);
+        }
+      } catch {
+        showToast("error", OTP_OPERATION_ERROR);
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     if (isEntryLocked) return;
-    const email = netflixEmail.trim();
-    if (!email || !email.includes("@")) {
+    if (!account || !account.includes("@")) {
       showToast("error", "Vui lòng nhập đúng định dạng Email Netflix!");
+      return;
+    }
+    if (!orderCode) {
+      showToast("error", "Vui lòng nhập mã đơn hàng!");
       return;
     }
     if (cooldown > 0) return;
@@ -73,7 +117,7 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
 
       if (netflixIndex === 0) {
         setHouseholdData(null);
-        const res = await fetchNetflixHousehold(email);
+        const res = await fetchNetflixHousehold(account, orderCode);
         const link = res.link || (res as any).data?.link || res.extra_fields?.find((f) => f.key === "netflix_link")?.value;
         const sentTime = res.sent_time || (res as any).data?.sent_time || res.extra_fields?.find((f) => f.key === "sent_time")?.value;
 
@@ -91,18 +135,18 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
         }
       } else if (netflixIndex === 1) {
         setSixDigitData(null);
-        const res = await fetchNetflixSixDigit(email);
+        const res = await fetchNetflixSixDigit(account, orderCode);
         if ((res.ok || res.success) && res.code) {
           setSixDigitData(res.code);
           setCooldown(30);
-          showToast("success", `Đã nhận mã 6 số: ${res.code}`);
+          showToast("success", "Đã nhận mã xác minh 6 số!");
         } else {
           setCooldown(15);
           showToast("error", OTP_OPERATION_ERROR);
         }
       } else {
         setOtpData(null);
-        const res = await fetchNetflixLoginOtp(email);
+        const res = await fetchNetflixLoginOtp(account, orderCode);
         if ((res.ok || res.success) && res.code) {
           setOtpData({
             code: res.code,
@@ -112,7 +156,7 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
             message: res.message,
           });
           setCooldown(30);
-          showToast("success", `Đã nhận mã OTP Netflix: ${res.code}`);
+          showToast("success", "Đã nhận mã OTP Netflix!");
         } else {
           setCooldown(15);
           showToast("error", OTP_OPERATION_ERROR);
@@ -125,26 +169,48 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
     }
   };
 
-  const hasActiveResult =
-    (netflixIndex === 0 && Boolean(householdData)) ||
-    (netflixIndex === 1 && Boolean(sixDigitData)) ||
-    (netflixIndex === 2 && Boolean(otpData));
+  const hasActiveResult = Boolean([householdData, sixDigitData, otpData, accountData][netflixIndex]);
+
+  const isFormDisabled = isPasswordTab
+    ? loading || !netflixEmail.trim() || !netflixOrderCode.trim()
+    : isEntryLocked || loading || cooldown > 0 || !netflixEmail.trim() || !netflixOrderCode.trim();
+  const isInputsDisabled = loading || (!isPasswordTab && isEntryLocked);
+
+  const clearResults = () => {
+    setAccountData(null);
+    setHouseholdData(null);
+    setSixDigitData(null);
+    setOtpData(null);
+  };
 
   const isHouseholdCopied = copiedKey === "household_link";
 
   return (
     <div className="text-left space-y-3">
-      <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--line)]">
         <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
           <Film className="w-3.5 h-3.5 text-rose-500" />
           Netflix Premium
         </span>
 
-        {/* Sub tabs Netflix: 0: Hộ gia đình | 1: Mã TV | 2: OTP */}
+        {/* Sub tabs Netflix: 3: Lấy Mật Khẩu | 0: Hộ gia đình | 1: Mã TV | 2: OTP */}
         <div
-          className="flex p-0.5 rounded-lg border border-[var(--line)]"
+          className="flex flex-wrap p-0.5 rounded-lg border border-[var(--line)]"
           style={{ background: "rgba(0, 0, 0, 0.4)" }}
         >
+          <button
+            type="button"
+            onClick={() => setNetflixIndex(3)}
+            className="px-2.5 py-1 rounded-md text-[11px] font-bold transition-all"
+            style={{
+              background: netflixIndex === 3 ? "var(--btn)" : "transparent",
+              color: netflixIndex === 3 ? "var(--btn-ink)" : "var(--soft)",
+              boxShadow: netflixIndex === 3 ? "0 2px 8px var(--glow)" : "none",
+            }}
+          >
+            Lấy Mật Khẩu
+          </button>
+
           <button
             type="button"
             onClick={() => setNetflixIndex(0)}
@@ -186,31 +252,71 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
         </div>
       </div>
 
-      <OtpEntryWaitBanner remainingSeconds={entryWaitSeconds} />
+      {!isPasswordTab && <OtpEntryWaitBanner remainingSeconds={entryWaitSeconds} />}
 
-      {/* Form Netflix: Tự động thu gọn thành 1 dòng gọn gàng khi đã có kết quả để tránh 2 nút CTA đỏ chồng nhau */}
+      {/* Form Netflix: 2 ô input (Tài khoản + Mã đơn) dùng chung cho cả 4 tab */}
       <form
         onSubmit={handleAction}
-        className={hasActiveResult ? "flex items-center gap-2" : "space-y-3"}
+        className={
+          hasActiveResult
+            ? "grid grid-cols-1 sm:grid-cols-[1fr_165px_auto] items-center gap-2"
+            : "space-y-2.5"
+        }
       >
-        <div className={hasActiveResult ? "relative flex-1 min-w-0" : "relative"}>
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
+        <div className="relative min-w-0">
+          {isPasswordTab ? (
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
+          ) : (
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
+          )}
           <input
-            type="email"
+            type={isPasswordTab ? "text" : "email"}
             required
-            disabled={isEntryLocked || loading}
+            disabled={isInputsDisabled}
             value={netflixEmail}
-            onChange={(e) => setNetflixEmail(e.target.value)}
+            onChange={(e) => {
+              setNetflixEmail(e.target.value);
+              clearResults();
+            }}
+            aria-label={isPasswordTab ? "Tài khoản Netflix" : "Email tài khoản Netflix"}
+            autoComplete="off"
             placeholder={
-              isEntryLocked
+              !isPasswordTab && isEntryLocked
                 ? `Vui lòng chờ ${entryWaitSeconds}s để nhập Email Netflix...`
-                : "Nhập Email tài khoản Netflix..."
+                : isPasswordTab
+                  ? "Nhập tài khoản Netflix..."
+                  : "Nhập Email tài khoản Netflix..."
             }
-            className={`w-full rounded-xl pl-9 pr-3 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border disabled:opacity-55 disabled:cursor-not-allowed ${
-              hasActiveResult
-                ? "py-2 border-white/10 focus:border-[var(--accent)]/60"
-                : "py-2.5 border-[var(--line)] focus:border-[var(--accent)]"
-            }`}
+            className={`w-full rounded-xl pl-9 pr-3 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border disabled:opacity-55 disabled:cursor-not-allowed ${hasActiveResult
+              ? "py-2 border-white/10 focus:border-[var(--accent)]/60"
+              : "py-2.5 border-[var(--line)] focus:border-[var(--accent)]"
+              }`}
+            style={{ background: "rgba(0, 0, 0, 0.45)" }}
+          />
+        </div>
+
+        <div className="relative min-w-0">
+          <ReceiptText className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
+          <input
+            type="text"
+            required
+            disabled={isInputsDisabled}
+            value={netflixOrderCode}
+            onChange={(e) => {
+              setNetflixOrderCode(e.target.value);
+              clearResults();
+            }}
+            aria-label="Mã đơn hàng"
+            autoComplete="off"
+            placeholder={
+              !isPasswordTab && isEntryLocked
+                ? `Vui lòng chờ ${entryWaitSeconds}s để nhập mã đơn...`
+                : "Nhập mã đơn hàng (VD: MAV...)..."
+            }
+            className={`w-full rounded-xl pl-9 pr-3 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border disabled:opacity-55 disabled:cursor-not-allowed ${hasActiveResult
+              ? "py-2 border-white/10 focus:border-[var(--accent)]/60"
+              : "py-2.5 border-[var(--line)] focus:border-[var(--accent)]"
+              }`}
             style={{ background: "rgba(0, 0, 0, 0.45)" }}
           />
         </div>
@@ -218,11 +324,11 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
         {hasActiveResult ? (
           <button
             type="submit"
-            disabled={isEntryLocked || loading || cooldown > 0 || !netflixEmail.trim()}
-            className="shrink-0 h-[34px] px-3.5 rounded-xl border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-50 disabled:cursor-not-allowed text-[11px] font-semibold text-[var(--ink)] flex items-center gap-1.5 transition-all"
+            disabled={isFormDisabled}
+            className="shrink-0 h-[34px] px-3.5 rounded-xl border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-50 disabled:cursor-not-allowed text-[11px] font-semibold text-[var(--ink)] flex items-center justify-center gap-1.5 transition-all"
             title="Lấy lại dữ liệu mới nhất"
           >
-            {isEntryLocked ? (
+            {!isPasswordTab && isEntryLocked ? (
               <>
                 <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span className="font-mono tabular-nums">{entryWaitSeconds}s</span>
@@ -232,7 +338,7 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
                 <RefreshCw className="w-3.5 h-3.5 animate-spin text-[var(--accent)] shrink-0" />
                 <span>Đang tải...</span>
               </>
-            ) : cooldown > 0 ? (
+            ) : !isPasswordTab && cooldown > 0 ? (
               <>
                 <Clock className="w-3.5 h-3.5 text-[var(--soft)] shrink-0" />
                 <span className="font-mono tabular-nums">{cooldown}s</span>
@@ -247,11 +353,20 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
         ) : (
           <button
             type="submit"
-            disabled={isEntryLocked || loading || cooldown > 0 || !netflixEmail.trim()}
+            disabled={isFormDisabled}
             className="btn-cta w-full"
             style={{ padding: "10px 16px" }}
           >
-            {isEntryLocked ? (
+            {isPasswordTab ? (
+              <>
+                {loading ? (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
+                ) : (
+                  <KeyRound className="w-3.5 h-3.5 shrink-0" />
+                )}
+                <span>{loading ? "Đang tải..." : "Lấy Mật Khẩu"}</span>
+              </>
+            ) : isEntryLocked ? (
               <>
                 <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span>Vui lòng chờ {entryWaitSeconds}s</span>
@@ -366,11 +481,10 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
                 onClick={() =>
                   copyToClipboard(householdData.link, "household_link", "Đã sao chép link xác minh!")
                 }
-                className={`h-10 px-3.5 rounded-xl border flex items-center gap-1.5 text-[11px] font-semibold transition-all duration-200 shrink-0 ${
-                  isHouseholdCopied
-                    ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
-                    : "bg-white/[0.06] border-white/15 text-[var(--ink)] hover:bg-white/[0.12]"
-                }`}
+                className={`h-10 px-3.5 rounded-xl border flex items-center gap-1.5 text-[11px] font-semibold transition-all duration-200 shrink-0 ${isHouseholdCopied
+                  ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-300"
+                  : "bg-white/[0.06] border-white/15 text-[var(--ink)] hover:bg-white/[0.12]"
+                  }`}
                 title="Sao chép link xác minh"
               >
                 {isHouseholdCopied ? (
@@ -474,6 +588,28 @@ export const NetflixSection: React.FC<NetflixSectionProps> = ({
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {isPasswordTab && accountData && (
+        <div className="rounded-2xl border border-cyan-400/25 bg-cyan-500/[0.06] p-4 space-y-2">
+          <div className="text-xs font-bold text-cyan-200">Thông tin tài khoản Netflix</div>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div className="rounded-lg bg-black/25 border border-white/10 p-2">
+              <dt className="text-[var(--soft)]">Tài khoản</dt>
+              <dd className="font-mono text-white break-all">{accountData.username}</dd>
+            </div>
+            <div className="rounded-lg bg-black/25 border border-white/10 p-2">
+              <dt className="text-[var(--soft)]">Mật khẩu</dt>
+              <dd className="font-mono text-white break-all">{accountData.password}</dd>
+            </div>
+            {accountData.slot && (
+              <div className="rounded-lg bg-black/25 border border-white/10 p-2 sm:col-span-2">
+                <dt className="text-[var(--soft)]">Profile / PIN</dt>
+                <dd className="font-mono text-white break-all">{accountData.slot}</dd>
+              </div>
+            )}
+          </dl>
         </div>
       )}
     </div>

@@ -7,9 +7,7 @@ import {
   Film,
   Bot,
   ShieldCheck,
-  Tag,
-  KeyRound,
-  Home,
+  ArrowLeft,
 } from "lucide-react";
 import { FestivalBackground, FestivalThemeType } from "./components/FestivalBackground";
 import { ToastMessage } from "./types/otp";
@@ -159,140 +157,77 @@ export const App: React.FC = () => {
 
       {/* 3. HEADER TOPBAR GỌN GÀNG */}
       <header className="relative z-20 border-b border-[var(--line)] bg-[var(--panel)] backdrop-blur-xl h-14 flex items-center shrink-0">
-        <div className={`${isAnyPricePage ? "max-w-7xl" : "max-w-5xl"} w-full mx-auto px-4 sm:px-6 flex items-center justify-between`}>
-          <button
-            type="button"
-            onClick={navigateToHome}
-            title="Về trang chủ Mavryk Premium"
-            className="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-90 transition-opacity"
-          >
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shadow-md border border-[var(--line)]"
-              style={{ background: "var(--btn)", color: "var(--btn-ink)", boxShadow: "0 2px 10px var(--glow)" }}
-            >
-              M
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold tracking-tight text-xs sm:text-sm text-[var(--ink)]">
-                  MAVRYK PREMIUM
-                </span>
-                <span
-                  className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-[var(--line)]"
-                  style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--accent)" }}
-                >
-                  {isPriceSellerPage ? "SELLER PRICE" : isPricePage ? "PRICE LIST" : isHomePage ? "PORTAL" : "SECURE OTP"}
-                </span>
-              </div>
-              <p className="text-[10px] text-[var(--soft)] hidden sm:block">
-                {isPriceSellerPage
-                  ? "Bảng Giá Cộng Tác Viên & Đại Lý Chính Thức"
-                  : isPricePage
-                  ? "Bảng Giá Dịch Vụ & Phần Mềm Bản Quyền Chính Thức"
-                  : isHomePage
-                  ? "Trung Tâm Dịch Vụ & Cấp Mã Bản Quyền Chính Thức"
-                  : "Cổng Cấp Mã Xác Minh & Tra Cứu Bản Quyền Trực Tuyến"}
-              </p>
-            </div>
-          </button>
-
-            <div className="flex items-center gap-2">
-              <div
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border border-[var(--line)]"
-                style={{ background: "rgba(0, 0, 0, 0.4)", color: "var(--soft)" }}
+        <div className={`${isAnyPricePage ? "max-w-7xl" : "max-w-5xl"} w-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3`}>
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            {!isHomePage && (
+              <button
+                type="button"
+                onClick={navigateToHome}
+                title="Trở về trang chủ"
+                className="2xl:absolute 2xl:left-5 2xl:top-1/2 2xl:-translate-y-1/2 px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125 shrink-0 cursor-pointer"
+                style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" />
-                <span>Hệ thống trực tuyến</span>
+                <ArrowLeft className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <span>Trở về</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={navigateToHome}
+              title="Về trang chủ Mavryk Premium"
+              className="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-90 transition-opacity min-w-0"
+            >
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shadow-md border border-[var(--line)] shrink-0"
+                style={{ background: "var(--btn)", color: "var(--btn-ink)", boxShadow: "0 2px 10px var(--glow)" }}
+              >
+                M
               </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-extrabold tracking-tight text-xs sm:text-sm text-[var(--ink)] truncate">
+                    MAVRYK PREMIUM
+                  </span>
+                  <span
+                    className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-[var(--line)] shrink-0"
+                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--accent)" }}
+                  >
+                    {isPriceSellerPage ? "SELLER PRICE" : isPricePage ? "PRICE LIST" : isHomePage ? "PORTAL" : "SECURE OTP"}
+                  </span>
+                </div>
+                <p className="text-[10px] text-[var(--soft)] hidden sm:block truncate">
+                  {isPriceSellerPage
+                    ? "Bảng Giá Cộng Tác Viên & Đại Lý Chính Thức"
+                    : isPricePage
+                    ? "Bảng Giá Dịch Vụ & Phần Mềm Bản Quyền Chính Thức"
+                    : isHomePage
+                    ? "Trung Tâm Dịch Vụ & Cấp Mã Bản Quyền Chính Thức"
+                    : "Cổng Cấp Mã Xác Minh & Tra Cứu Bản Quyền Trực Tuyến"}
+                </p>
+              </div>
+            </button>
+          </div>
 
-              {isHomePage ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => navigateToTab(activeTab)}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "var(--btn)", color: "var(--btn-ink)" }}
-                  >
-                    <KeyRound className="w-3.5 h-3.5" />
-                    <span>Hệ Thống</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={navigateToPrice}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <Tag className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>Bảng Giá</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowFaqModal(true)}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <HelpCircle className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span className="hidden sm:inline">Hướng Dẫn</span>
-                  </button>
-                </>
-              ) : isAnyPricePage ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={navigateToHome}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <Home className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span className="hidden sm:inline">Trang Chủ</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => navigateToTab(activeTab)}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <KeyRound className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>Hệ Thống</span>
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={navigateToHome}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <Home className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span className="hidden sm:inline">Trang Chủ</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={navigateToPrice}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <Tag className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>Bảng Giá</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowFaqModal(true)}
-                    className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125"
-                    style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
-                  >
-                    <HelpCircle className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>Hướng Dẫn</span>
-                  </button>
-                </>
-              )}
+          <div className="flex items-center gap-2 shrink-0">
+            <div
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border border-[var(--line)]"
+              style={{ background: "rgba(0, 0, 0, 0.4)", color: "var(--soft)" }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" />
+              <span>Hệ thống trực tuyến</span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setShowFaqModal(true)}
+              className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--line)] transition-all flex items-center gap-1.5 hover:brightness-125 cursor-pointer"
+              style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--ink)" }}
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-[var(--accent)]" />
+              <span>Hướng Dẫn</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -402,7 +337,11 @@ export const App: React.FC = () => {
 
           {activeTab === "netflix" && (
             <NetflixSection
-              activeSubTab={activeSubTab === 1 || activeSubTab === 2 ? activeSubTab : 0}
+              activeSubTab={
+                activeSubTab === 1 || activeSubTab === 2 || activeSubTab === 3
+                  ? activeSubTab
+                  : 0
+              }
               onSubTabChange={(sub) => navigateToSubTab("netflix", sub)}
               cooldown={netflixCooldown}
               setCooldown={setNetflixCooldown}

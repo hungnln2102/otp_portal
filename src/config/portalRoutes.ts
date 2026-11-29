@@ -4,6 +4,7 @@ import type { MainTab } from "../types/otp";
 export type PortalRouteKey =
   | "adobe_account"
   | "adobe_otp"
+  | "netflix_password"
   | "netflix_household"
   | "netflix_tv"
   | "netflix_otp"
@@ -72,6 +73,7 @@ export const DEFAULT_PORTAL_URLS: PortalUrlsConfig = {
   routes: {
     adobe_account: { key: "adobe_account", slug: "adobe-account", tab: "adobe", subTab: 1 },
     adobe_otp: { key: "adobe_otp", slug: "adobe-otp", tab: "adobe", subTab: 2 },
+    netflix_password: { key: "netflix_password", slug: "netflix-password", tab: "netflix", subTab: 3 },
     netflix_household: { key: "netflix_household", slug: "netflix-household", tab: "netflix", subTab: 0 },
     netflix_tv: { key: "netflix_tv", slug: "netflix-tv", tab: "netflix", subTab: 1 },
     netflix_otp: { key: "netflix_otp", slug: "netflix-otp", tab: "netflix", subTab: 2 },
