@@ -35,8 +35,9 @@ function resolveBasePath(): string {
 export const PORTAL_BASE_PATH = resolveBasePath();
 export const HOME_PAGE_PATH = "/";
 export const PRICE_PAGE_PATH = "/price";
+export const PRICE_SELLER_PAGE_PATH = "/price-seller";
 
-export type PortalPageMode = "home" | "system" | "price";
+export type PortalPageMode = "home" | "system" | "price" | "price_seller";
 
 export function isHomePathname(pathname: string): boolean {
   const clean = pathname.replace(/\/+/g, "/");
@@ -49,8 +50,18 @@ export function isPricePathname(pathname: string): boolean {
   return clean === PRICE_PAGE_PATH || clean === `${cleanBase}${PRICE_PAGE_PATH}`;
 }
 
+export function isPriceSellerPathname(pathname: string): boolean {
+  const clean = pathname.replace(/\/+/g, "/").replace(/\/+$/, "").toLowerCase();
+  const cleanBase = PORTAL_BASE_PATH.replace(/\/+$/, "").toLowerCase();
+  return (
+    clean === PRICE_SELLER_PAGE_PATH ||
+    clean === `${cleanBase}${PRICE_SELLER_PAGE_PATH}`
+  );
+}
+
 export function resolvePageMode(pathname: string): PortalPageMode {
   if (isHomePathname(pathname)) return "home";
+  if (isPriceSellerPathname(pathname)) return "price_seller";
   if (isPricePathname(pathname)) return "price";
   return "system";
 }
@@ -261,6 +272,15 @@ export function usePortalRoute() {
         setPageMode("home");
         return;
       }
+      if (isPriceSellerPathname(pathname)) {
+        setPageMode("price_seller");
+        const canonical = `${PRICE_SELLER_PAGE_PATH}${window.location.search}${window.location.hash}`;
+        const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (current !== canonical) {
+          window.history.replaceState({ routeKey: "price_seller" }, "", canonical);
+        }
+        return;
+      }
       if (isPricePathname(pathname)) {
         setPageMode("price");
         const canonical = `${PRICE_PAGE_PATH}${window.location.search}${window.location.hash}`;
@@ -296,6 +316,10 @@ export function usePortalRoute() {
       const pathname = window.location.pathname;
       if (isHomePathname(pathname)) {
         setPageMode("home");
+        return;
+      }
+      if (isPriceSellerPathname(pathname)) {
+        setPageMode("price_seller");
         return;
       }
       if (isPricePathname(pathname)) {
@@ -358,6 +382,7 @@ export function usePortalRoute() {
     config,
     pageMode,
     isPricePage: pageMode === "price",
+    isPriceSellerPage: pageMode === "price_seller",
     activeTab: currentRoute.tab,
     activeSubTab: currentRoute.subTab,
     currentRoute,

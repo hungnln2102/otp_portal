@@ -1,10 +1,18 @@
 import React from "react";
-import { Search, X, RefreshCw, AlertCircle, Tag } from "lucide-react";
-import { usePublicPriceList } from "../hooks/usePublicPriceList";
+import { Search, X, RefreshCw, AlertCircle, Tag, Lock } from "lucide-react";
+import { usePublicPriceList, type PricePageMode } from "../hooks/usePublicPriceList";
 import { PricingCategorySidebar } from "./PricingCategorySidebar";
 import { PricingTable } from "./PricingTable";
+import { SellerKeyGate } from "./SellerKeyGate";
 
-export const PublicPricePage: React.FC = () => {
+interface PublicPricePageProps {
+  mode?: PricePageMode;
+}
+
+export const PublicPricePage: React.FC<PublicPricePageProps> = ({
+  mode = "public",
+}) => {
+  const isSellerMode = mode === "seller";
   const {
     items,
     filteredItems,
@@ -14,11 +22,26 @@ export const PublicPricePage: React.FC = () => {
     setSelectedCategory,
     searchQuery,
     setSearchQuery,
+    isUnlocked,
     loading,
+    verifying,
     error,
+    gateError,
+    unlockWithKey,
+    lock,
     refresh,
     resetFilters,
-  } = usePublicPriceList();
+  } = usePublicPriceList(mode);
+
+  if (isSellerMode && !isUnlocked) {
+    return (
+      <SellerKeyGate
+        verifying={verifying}
+        error={gateError}
+        onVerify={unlockWithKey}
+      />
+    );
+  }
 
   const hasActiveFilters = selectedCategory !== "all" || searchQuery.trim().length > 0;
 
@@ -46,7 +69,9 @@ export const PublicPricePage: React.FC = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--ink)]">
-                Bảng Giá Dịch Vụ Mavryk Premium
+                {isSellerMode
+                  ? "Bảng Giá CTV Mavryk Premium"
+                  : "Bảng Giá Dịch Vụ Mavryk Premium"}
               </h1>
               <span
                 className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[var(--line)]"
@@ -56,7 +81,10 @@ export const PublicPricePage: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-[var(--soft)] truncate">
-              Đang xem: <strong className="text-[var(--ink)]">{selectedCategoryName}</strong> • Giá niêm yết công khai cập nhật trực tiếp từ hệ thống
+              Đang xem: <strong className="text-[var(--ink)]">{selectedCategoryName}</strong> •{" "}
+              {isSellerMode
+                ? "Bảng giá dành riêng cho CTV cập nhật trực tiếp từ hệ thống"
+                : "Giá niêm yết công khai cập nhật trực tiếp từ hệ thống"}
             </p>
           </div>
         </div>
@@ -94,6 +122,18 @@ export const PublicPricePage: React.FC = () => {
           >
             <RefreshCw className={`w-4 h-4 text-[var(--accent)] ${loading ? "animate-spin" : ""}`} />
           </button>
+
+          {isSellerMode && (
+            <button
+              type="button"
+              onClick={lock}
+              title="Khóa lại bảng giá CTV"
+              className="p-2 rounded-xl border border-[var(--line)] text-[var(--ink)] hover:brightness-125 transition-all shrink-0"
+              style={{ background: "rgba(255,255,255,0.07)" }}
+            >
+              <Lock className="w-4 h-4 text-[var(--soft)]" />
+            </button>
+          )}
         </div>
       </section>
 
@@ -141,6 +181,8 @@ export const PublicPricePage: React.FC = () => {
               loading={loading}
               onResetFilters={resetFilters}
               hasActiveFilters={hasActiveFilters}
+              showPromoColumn={!isSellerMode}
+              priceColumnLabel={isSellerMode ? "Giá CTV" : "Price"}
             />
           )}
 

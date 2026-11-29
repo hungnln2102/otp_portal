@@ -15,7 +15,9 @@ function priceRouteDevRewrite(): Plugin {
             pathname === "/" ||
             pathname === "/system" ||
             pathname === "/price" ||
-            pathname === "/price/"
+            pathname === "/price/" ||
+            pathname === "/price-seller" ||
+            pathname === "/price-seller/"
           ) {
             req.url = `/system/index.html${search ? `?${search}` : ""}`;
           }

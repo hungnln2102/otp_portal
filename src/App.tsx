@@ -57,7 +57,7 @@ export const App: React.FC = () => {
 
   const currentThemeMeta = getThemeMeta(theme);
 
-  // Điều hướng 3 chế độ: Trang chủ (/), Hệ thống (/system/<slug>) và Bảng Giá (/price)
+  // Điều hướng 4 chế độ: Trang chủ (/), Hệ thống (/system/<slug>), Bảng Giá (/price) và Bảng Giá CTV (/price-seller)
   const {
     pageMode,
     activeTab,
@@ -69,16 +69,20 @@ export const App: React.FC = () => {
   } = usePortalRoute();
   const isHomePage = pageMode === "home";
   const isPricePage = pageMode === "price";
+  const isPriceSellerPage = pageMode === "price_seller";
+  const isAnyPricePage = isPricePage || isPriceSellerPage;
 
   useEffect(() => {
-    if (isPricePage) {
+    if (isPriceSellerPage) {
+      document.title = "Bảng Giá CTV — Mavryk Premium";
+    } else if (isPricePage) {
       document.title = "Bảng Giá Dịch Vụ — Mavryk Premium";
     } else if (isHomePage) {
       document.title = "Mavryk Premium — Hệ Thống & Bảng Giá Chính Thức";
     } else {
       document.title = "Mavryk Premium — Cổng Nhận Mã OTP & Kích Hoạt";
     }
-  }, [isHomePage, isPricePage]);
+  }, [isHomePage, isPricePage, isPriceSellerPage]);
 
   // Cooldown Counters (seconds)
   const [adobeOtpCooldown, setAdobeOtpCooldown] = useState(0);
@@ -127,7 +131,7 @@ export const App: React.FC = () => {
   return (
     <div
       className={`${
-        isPricePage
+        isAnyPricePage
           ? "h-screen max-h-screen overflow-hidden"
           : "min-h-screen md:h-screen md:max-h-screen md:overflow-hidden overflow-x-hidden"
       } text-[var(--ink)] flex flex-col justify-between relative selection:bg-[var(--accent)] selection:text-[var(--ground)]`}
@@ -155,7 +159,7 @@ export const App: React.FC = () => {
 
       {/* 3. HEADER TOPBAR GỌN GÀNG */}
       <header className="relative z-20 border-b border-[var(--line)] bg-[var(--panel)] backdrop-blur-xl h-14 flex items-center shrink-0">
-        <div className={`${isPricePage ? "max-w-7xl" : "max-w-5xl"} w-full mx-auto px-4 sm:px-6 flex items-center justify-between`}>
+        <div className={`${isAnyPricePage ? "max-w-7xl" : "max-w-5xl"} w-full mx-auto px-4 sm:px-6 flex items-center justify-between`}>
           <button
             type="button"
             onClick={navigateToHome}
@@ -177,11 +181,13 @@ export const App: React.FC = () => {
                   className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-[var(--line)]"
                   style={{ background: "rgba(255, 255, 255, 0.08)", color: "var(--accent)" }}
                 >
-                  {isPricePage ? "PRICE LIST" : isHomePage ? "PORTAL" : "SECURE OTP"}
+                  {isPriceSellerPage ? "SELLER PRICE" : isPricePage ? "PRICE LIST" : isHomePage ? "PORTAL" : "SECURE OTP"}
                 </span>
               </div>
               <p className="text-[10px] text-[var(--soft)] hidden sm:block">
-                {isPricePage
+                {isPriceSellerPage
+                  ? "Bảng Giá Cộng Tác Viên & Đại Lý Chính Thức"
+                  : isPricePage
                   ? "Bảng Giá Dịch Vụ & Phần Mềm Bản Quyền Chính Thức"
                   : isHomePage
                   ? "Trung Tâm Dịch Vụ & Cấp Mã Bản Quyền Chính Thức"
@@ -231,7 +237,7 @@ export const App: React.FC = () => {
                     <span className="hidden sm:inline">Hướng Dẫn</span>
                   </button>
                 </>
-              ) : isPricePage ? (
+              ) : isAnyPricePage ? (
                 <>
                   <button
                     type="button"
@@ -290,7 +296,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* 4. SÂN KHẤU CHÍNH: TRANG CHỦ (/), TRANG BẢNG GIÁ (/price) HOẶC CỔNG OTP (/system/*) */}
+      {/* 4. SÂN KHẤU CHÍNH: TRANG CHỦ (/), TRANG BẢNG GIÁ (/price, /price-seller) HOẶC CỔNG OTP (/system/*) */}
       {isHomePage ? (
         <PortalHomePage
           themeTitle={currentThemeMeta.title}
@@ -298,8 +304,8 @@ export const App: React.FC = () => {
           onNavigateSystem={() => navigateToTab(activeTab)}
           onNavigatePrice={navigateToPrice}
         />
-      ) : isPricePage ? (
-        <PublicPricePage />
+      ) : isAnyPricePage ? (
+        <PublicPricePage key={pageMode} mode={isPriceSellerPage ? "seller" : "public"} />
       ) : (
       <main className="main-stage flex-1 min-h-0 flex flex-col justify-center items-center px-3 sm:px-4 py-2 relative z-10">
         {/* Hero Title Stage (Bên ngoài card) */}

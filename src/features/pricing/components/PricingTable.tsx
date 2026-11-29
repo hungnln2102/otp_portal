@@ -7,6 +7,8 @@ interface PricingTableProps {
   loading: boolean;
   onResetFilters: () => void;
   hasActiveFilters: boolean;
+  showPromoColumn?: boolean;
+  priceColumnLabel?: string;
 }
 
 interface RowSpanMeta {
@@ -122,6 +124,8 @@ export const PricingTable: React.FC<PricingTableProps> = ({
   loading,
   onResetFilters,
   hasActiveFilters,
+  showPromoColumn = true,
+  priceColumnLabel = "Price",
 }) => {
   const rows = useMemo(() => buildRowSpanMeta(items), [items]);
 
@@ -176,25 +180,27 @@ export const PricingTable: React.FC<PricingTableProps> = ({
 
   return (
     <div className="flex-1 min-h-0 overflow-auto">
-      <table className="w-full text-left border-collapse min-w-[820px]">
+      <table className={`w-full text-left border-collapse ${showPromoColumn ? "min-w-[820px]" : "min-w-[720px]"}`}>
         <thead className="sticky top-0 z-10 backdrop-blur-xl">
           <tr
             className="border-b border-[var(--line)] text-[11px] font-extrabold uppercase tracking-wider text-[var(--soft)]"
             style={{ background: "rgba(7, 11, 20, 0.94)" }}
           >
-            <th className="py-3.5 px-4 w-[22%] border-r border-white/[0.06]">Product + Hình ảnh</th>
-            <th className="py-3.5 px-4 w-[20%] border-r border-white/[0.06]">variant_name</th>
-            <th className="py-3.5 px-4 w-[12%] border-r border-white/[0.06] text-center">Thời hạn</th>
-            <th className="py-3.5 px-4 w-[22%] border-r border-white/[0.06]">desc</th>
-            <th className="py-3.5 px-4 w-[12%] border-r border-white/[0.06] text-right">Price</th>
-            <th className="py-3.5 px-4 w-[12%] text-right">Khuyến mãi</th>
+            <th className={`${showPromoColumn ? "w-[22%]" : "w-[24%]"} py-3.5 px-4 border-r border-white/[0.06]`}>Product + Hình ảnh</th>
+            <th className={`${showPromoColumn ? "w-[20%]" : "w-[22%]"} py-3.5 px-4 border-r border-white/[0.06]`}>variant_name</th>
+            <th className={`${showPromoColumn ? "w-[12%]" : "w-[13%]"} py-3.5 px-4 border-r border-white/[0.06] text-center`}>Thời hạn</th>
+            <th className={`${showPromoColumn ? "w-[22%]" : "w-[27%]"} py-3.5 px-4 border-r border-white/[0.06]`}>desc</th>
+            <th className={`${showPromoColumn ? "w-[12%] border-r border-white/[0.06]" : "w-[14%]"} py-3.5 px-4 text-right`}>{priceColumnLabel}</th>
+            {showPromoColumn && (
+              <th className="py-3.5 px-4 w-[12%] text-right">Khuyến mãi</th>
+            )}
           </tr>
         </thead>
 
         <tbody className="text-xs sm:text-[13px]">
           {rows.map(({ item, productRowSpan, variantRowSpan, isProductEnd, isVariantEnd, variantEndsProduct }) => {
             const hasPromo =
-              item.promo_price !== null && item.promo_price > 0;
+              showPromoColumn && item.promo_price !== null && item.promo_price > 0;
             const discountPct =
               hasPromo && item.promo_price && item.price > item.promo_price
                 ? Math.round(((item.price - item.promo_price) / item.price) * 100)
@@ -279,8 +285,8 @@ export const PricingTable: React.FC<PricingTableProps> = ({
                   )}
                 </td>
 
-                {/* Cột 5: Price (Giá bán lẻ niêm yết) */}
-                <td className={`py-3 px-4 align-middle text-right whitespace-nowrap border-r border-white/[0.06] ${rowBorderClass}`}>
+                {/* Cột 5: Price (Giá bán lẻ niêm yết hoặc Giá CTV) */}
+                <td className={`py-3 px-4 align-middle text-right whitespace-nowrap ${showPromoColumn ? "border-r border-white/[0.06]" : ""} ${rowBorderClass}`}>
                   <span
                     className={`font-extrabold tabular-nums ${
                       hasPromo
@@ -293,23 +299,25 @@ export const PricingTable: React.FC<PricingTableProps> = ({
                   </span>
                 </td>
 
-                {/* Cột 6: Khuyến mãi */}
-                <td className={`py-3 px-4 align-middle text-right whitespace-nowrap ${rowBorderClass}`}>
-                  {hasPromo && item.promo_price ? (
-                    <div className="inline-flex flex-col items-end gap-0.5">
-                      <span className="font-extrabold text-sm sm:text-[15px] text-emerald-400 tabular-nums">
-                        {formatPriceVnd(item.promo_price)}
-                      </span>
-                      {discountPct > 0 && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                          -{discountPct}%
+                {/* Cột 6: Khuyến mãi (chỉ hiển thị ở bảng giá công khai) */}
+                {showPromoColumn && (
+                  <td className={`py-3 px-4 align-middle text-right whitespace-nowrap ${rowBorderClass}`}>
+                    {hasPromo && item.promo_price ? (
+                      <div className="inline-flex flex-col items-end gap-0.5">
+                        <span className="font-extrabold text-sm sm:text-[15px] text-emerald-400 tabular-nums">
+                          {formatPriceVnd(item.promo_price)}
                         </span>
-                      )}
-                    </div>
-                  ) : (
-                    <span className="text-xs text-[var(--soft)] opacity-40">—</span>
-                  )}
-                </td>
+                        {discountPct > 0 && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            -{discountPct}%
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <span className="text-xs text-[var(--soft)] opacity-40">—</span>
+                    )}
+                  </td>
+                )}
               </tr>
             );
           })}
