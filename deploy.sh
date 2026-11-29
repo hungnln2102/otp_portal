@@ -91,7 +91,7 @@ entry=$(grep -oE '/system/assets/[^" ]+\.js' "$smoke_dir/origin.html" | sed -n '
 stylesheet=$(grep -oE '/system/assets/[^" ]+\.css' "$smoke_dir/origin.html" | sed -n '1p')
 
 for route in / /price /price/ /system/ /system/adobe-account /system/adobe-otp \
-  /system/netflix-household /system/netflix-tv /system/netflix-otp \
+  /system/netflix-password /system/netflix-household /system/netflix-tv /system/netflix-otp \
   /system/gpt-account /system/gpt-otp /system/2fa; do
   check_response "$public$route" "$smoke_dir/public.html" 200 '^text/html$'
   if ! grep -Fq "$entry" "$smoke_dir/public.html" || ! grep -Fq "$stylesheet" "$smoke_dir/public.html"; then
@@ -116,9 +116,9 @@ check_response "$origin/system/assets/deploy-smoke-missing.js" /dev/null 404 '.*
 check_response "$public/system/assets/deploy-smoke-missing.js" /dev/null 404 '.*'
 
 query='theme=season-winter&smoke=portal%20deploy'
-check_redirect "$public/otp?$query" "$public/system/?$query"
-check_redirect "$public/otp/?$query" "$public/system/?$query"
-check_redirect "$public/otp/adobe-otp?$query" "$public/system/adobe-otp?$query"
+check_redirect "$public/otp?$query" "$public/?$query"
+check_redirect "$public/otp/?$query" "$public/?$query"
+check_redirect "$public/otp/adobe-otp?$query" "$public/?$query"
 check_redirect "$public/check-profile?$query" "$public/system/adobe-account?$query"
 check_redirect "$public/renew-adobe?$query" "$public/system/adobe-account?$query"
 check_redirect "$public/netflix?$query" "$public/system/netflix-household?$query"
