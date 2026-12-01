@@ -47,7 +47,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
     onSubTabChange?.(next);
   };
   const [gptAccountSearch, setGptAccountSearch] = useState("");
-  const [gptOtpEmail, setGptOtpEmail] = useState("");
+  const [gptOtpIdentifier, setGptOtpIdentifier] = useState("");
 
   const [loadingAccount, setLoadingAccount] = useState(false);
   const [loadingOtp, setLoadingOtp] = useState(false);
@@ -60,17 +60,20 @@ export const GptSection: React.FC<GptSectionProps> = ({
     e.preventDefault();
     const query = gptAccountSearch.trim();
     if (!query) {
-      showToast("error", "Vui lòng nhập Email mua hàng hoặc Mã đơn hàng!");
+      showToast("error", "Vui lòng nhập MAVKEY của gói ChatGPT!");
       return;
     }
 
     try {
       setLoadingAccount(true);
       setAccountData(null);
+      setGptOtpIdentifier("");
+      setOtpData(null);
 
       const res = await fetchGptAccount(query);
       if (res.success && res.data) {
         setAccountData(res.data);
+        setGptOtpIdentifier(query);
         showToast("success", "Đã tìm thấy thông tin tài khoản ChatGPT!");
       } else {
         showToast("error", OTP_OPERATION_ERROR);
@@ -85,9 +88,9 @@ export const GptSection: React.FC<GptSectionProps> = ({
   const handleFetchOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isEntryLocked) return;
-    const email = gptOtpEmail.trim();
-    if (!email || !email.includes("@")) {
-      showToast("error", "Vui lòng nhập đúng định dạng Email OpenAI / ChatGPT!");
+    const email = accountData?.account || "";
+    if (!email || !gptOtpIdentifier) {
+      showToast("error", "Vui lòng kích hoạt key GPT trước khi lấy OTP!");
       return;
     }
     if (cooldown > 0) return;
@@ -96,7 +99,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
       setLoadingOtp(true);
       setOtpData(null);
 
-      const res = await fetchGptOtp(email);
+      const res = await fetchGptOtp(gptOtpIdentifier);
       const code = res.code || res.otp;
       if ((res.success || res.ok) && code) {
         setOtpData({
@@ -178,7 +181,8 @@ export const GptSection: React.FC<GptSectionProps> = ({
                     required
                     value={gptAccountSearch}
                     onChange={(e) => setGptAccountSearch(e.target.value)}
-                    placeholder="Nhập Email mua hàng hoặc Mã đơn hàng..."
+                    placeholder="Nhập MAVKEY của gói ChatGPT..."
+                    aria-label="MAVKEY của gói ChatGPT"
                     className="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border border-[var(--line)]"
                     style={{ background: "rgba(0, 0, 0, 0.45)" }}
                   />
@@ -188,7 +192,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  disabled={loadingAccount || !gptAccountSearch.trim()}
+                  disabled={loadingAccount || loadingOtp || !gptAccountSearch.trim()}
                   className="btn-cta flex-1"
                   style={{ padding: "10px 16px" }}
                 >
@@ -200,7 +204,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
                   ) : (
                     <>
                       <KeyRound className="w-3.5 h-3.5 shrink-0" />
-                      <span>Tra Cứu Tài Khoản</span>
+                      <span>Lấy tài khoản</span>
                     </>
                   )}
                 </button>
@@ -293,10 +297,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setGptOtpEmail(accountData.account);
-                    setGptIndex(1);
-                  }}
+                  onClick={() => setGptIndex(1)}
                   className="w-full mt-2 py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md hover:brightness-110"
                   style={{ background: "var(--btn)", color: "var(--btn-ink)" }}
                 >
@@ -317,12 +318,13 @@ export const GptSection: React.FC<GptSectionProps> = ({
                     type="email"
                     required
                     disabled={isEntryLocked || loadingOtp}
-                    value={gptOtpEmail}
-                    onChange={(e) => setGptOtpEmail(e.target.value)}
+                    value={accountData?.account || ""}
+                    readOnly
+                    aria-label="Email tài khoản ChatGPT đã cấp"
                     placeholder={
                       isEntryLocked
-                        ? `Vui lòng chờ ${entryWaitSeconds}s để nhập Email OpenAI / ChatGPT...`
-                        : "Nhập Email tài khoản OpenAI / ChatGPT cần lấy mã..."
+                        ? `Vui lòng chờ ${entryWaitSeconds}s để lấy OTP...`
+                        : "Lấy tài khoản bằng MAVKEY trước"
                     }
                     className="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border border-[var(--line)] disabled:opacity-55 disabled:cursor-not-allowed"
                     style={{ background: "rgba(0, 0, 0, 0.45)" }}
@@ -342,7 +344,7 @@ export const GptSection: React.FC<GptSectionProps> = ({
 
                 <button
                   type="submit"
-                  disabled={isEntryLocked || loadingOtp || cooldown > 0 || !gptOtpEmail.trim()}
+                  disabled={isEntryLocked || loadingOtp || cooldown > 0 || !accountData?.account || !gptOtpIdentifier}
                   className="btn-cta flex-1"
                   style={{ padding: "10px 16px" }}
                 >

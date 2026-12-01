@@ -162,22 +162,22 @@ export async function fetchNetflixAccount(
   return res.json();
 }
 
-export async function fetchGptAccount(search: string): Promise<ApiResponse<AccountResult>> {
+export async function fetchGptAccount(key: string): Promise<ApiResponse<AccountResult>> {
   const res = await fetch("/api/public/otp/gpt/account", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ search: search.trim() }),
+    body: JSON.stringify({ key: key.trim() }),
   });
   return res.json();
 }
 
 export async function fetchGptOtp(
-  email: string
+  key: string
 ): Promise<ApiResponse & { code?: string; otp?: string; duration_ms?: number }> {
   const res = await fetch("/api/public/otp/gpt/code", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim() }),
+    body: JSON.stringify({ key: key.trim() }),
   });
   if (!res.ok) return { success: false };
   return res.json();
