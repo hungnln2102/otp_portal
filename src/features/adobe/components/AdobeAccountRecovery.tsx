@@ -36,6 +36,7 @@ interface RecoveryResult {
   contactRequired?: boolean;
   replacementRequired?: boolean;
   outOfStock?: boolean;
+  verificationUnavailable?: boolean;
   replaced?: boolean;
   data?: Omit<AccountResult, "status_type"> & {
     status_type?: AccountResult["status_type"] | "unknown";
@@ -315,6 +316,11 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
       {result?.outOfStock && (
         <p role="status" className="rounded-xl border border-amber-500/40 p-3 text-xs text-amber-200">
           Hiện kho đã hết tài khoản thay thế.
+        </p>
+      )}
+      {result?.verificationUnavailable && (
+        <p role="status" className="rounded-xl border border-amber-500/40 p-3 text-xs text-amber-200">
+          Hệ thống chưa xác minh được tài khoản Adobe. Vui lòng thử lại sau.
         </p>
       )}
 
