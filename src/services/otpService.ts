@@ -83,11 +83,13 @@ export async function fetchAdobeSwitchTeamStatus(
   return res.json();
 }
 
-export async function fetchAdobeOtp(email: string): Promise<ApiResponse & { otp?: string; duration_ms?: number }> {
+export async function fetchAdobeOtp(
+  key: string,
+): Promise<ApiResponse & { otp?: string; duration_ms?: number }> {
   const res = await fetch("/api/public/otp/adobe/code", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim() }),
+    body: JSON.stringify({ key: key.trim() }),
   });
   return res.json();
 }

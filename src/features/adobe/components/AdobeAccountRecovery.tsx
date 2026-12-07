@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   RotateCcw,
   X,
+  Zap,
 } from "lucide-react";
 import type { AccountResult } from "../../../types/otp";
 import { AccountStatusView } from "../../../components/account-status";
@@ -27,12 +28,13 @@ interface Props {
   copiedKey?: string | null;
   copyToClipboard: (text: string, key: string, label?: string) => void;
   showToast: (type: "success" | "error" | "info", text: string) => void;
-  onGoOtp: (email: string) => void;
+  onGoOtp: (key: string) => void;
 }
 
 interface RecoveryResult {
   success: boolean;
   source?: "ades" | "yuna";
+  otpKeyAccepted?: boolean;
   contactRequired?: boolean;
   replacementRequired?: boolean;
   outOfStock?: boolean;
@@ -72,6 +74,7 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
   const account = result?.data?.account;
   const password = result?.data?.password;
   const showAdesCredentials = result?.source === "ades" && Boolean(result.data);
+  const otpKey = result?.success && result.otpKeyAccepted === true ? result.orderProof.code : undefined;
   const refreshingProof = result?.source === "yuna" && result.data?.report_status === "adobe_renewing"
     ? result.orderProof
     : null;
@@ -478,7 +481,6 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
             data={result.data}
             copiedKey={copiedKey}
             copyToClipboard={copyToClipboard}
-            onGoOtp={onGoOtp}
             onReport={report}
             reporting={reporting}
             reportUnavailable={busy || Boolean(error)}
@@ -489,7 +491,6 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
             orderProof={result.orderProof}
             copyToClipboard={copyToClipboard}
             showToast={showToast}
-            onGoOtp={onGoOtp}
             onGoAccountLookup={() => void request("check")}
             onStatusUpdated={(data) =>
               setResult((prev) => prev && { ...prev, data: { ...prev.data, ...data } })
@@ -518,6 +519,18 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
             </button>
           </div>
         ))}
+      {otpKey && (
+        <button
+          type="button"
+          className="btn-cta w-full"
+          disabled={busy}
+          onClick={() => onGoOtp(otpKey)}
+          style={{ padding: "8px 12px", fontSize: "11px" }}
+        >
+          <Zap className="w-3 h-3" />
+          <span>Chuyển sang lấy mã OTP</span>
+        </button>
+      )}
     </form>
   );
 };

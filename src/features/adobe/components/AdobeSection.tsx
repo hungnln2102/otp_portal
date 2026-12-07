@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   Zap,
-  Mail,
+  KeyRound,
   RefreshCw,
   ArrowLeft,
   Clock,
@@ -41,7 +41,7 @@ export const AdobeSection: React.FC<AdobeSectionProps> = ({
     setLocalAdobeIndex(next);
     onSubTabChange?.(next);
   };
-  const [adobeOtpEmail, setAdobeOtpEmail] = useState("");
+  const [adobeOtpKey, setAdobeOtpKey] = useState("");
   const [loadingOtp, setLoadingOtp] = useState(false);
   const [otpData, setOtpData] = useState<OtpResult | null>(null);
   const isEntryLocked = entryWaitSeconds > 0;
@@ -49,18 +49,14 @@ export const AdobeSection: React.FC<AdobeSectionProps> = ({
   const handleFetchOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isEntryLocked) return;
-    const email = adobeOtpEmail.trim();
-    if (!email || !email.includes("@")) {
-      showToast("error", "Vui lòng nhập đúng định dạng Email Adobe!");
-      return;
-    }
-    if (cooldown > 0) return;
+    const key = adobeOtpKey.trim();
+    if (!key || cooldown > 0 || loadingOtp) return;
 
     try {
       setLoadingOtp(true);
       setOtpData(null);
 
-      const res = await fetchAdobeOtp(email);
+      const res = await fetchAdobeOtp(key);
       if (res.success && res.otp) {
         setOtpData({
           code: res.otp,
@@ -124,24 +120,35 @@ export const AdobeSection: React.FC<AdobeSectionProps> = ({
 
       {adobeIndex === 1 ? (
         <AdobeAccountRecovery copiedKey={copiedKey} copyToClipboard={copyToClipboard} showToast={showToast}
-          onGoOtp={(email) => { setAdobeOtpEmail(email); setAdobeIndex(2); }} />
+          onGoOtp={(key) => {
+            setAdobeOtpKey(key);
+            setOtpData(null);
+            setAdobeIndex(2);
+          }} />
       ) : (
         <div className="space-y-3">
             <OtpEntryWaitBanner remainingSeconds={entryWaitSeconds} />
             <form onSubmit={handleFetchOtp} className="space-y-3">
               <div>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
+                  <KeyRound aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--soft)]" />
                   <input
-                    type="email"
+                    type="text"
+                    aria-label="Key kích hoạt Adobe"
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    spellCheck={false}
                     required
                     disabled={isEntryLocked || loadingOtp}
-                    value={adobeOtpEmail}
-                    onChange={(e) => setAdobeOtpEmail(e.target.value)}
+                    value={adobeOtpKey}
+                    onChange={(e) => {
+                      setAdobeOtpKey(e.target.value);
+                      setOtpData(null);
+                    }}
                     placeholder={
                       isEntryLocked
-                        ? `Vui lòng chờ ${entryWaitSeconds}s để nhập Email Adobe...`
-                        : "Nhập Email tài khoản Adobe cần lấy mã..."
+                        ? `Vui lòng chờ ${entryWaitSeconds}s để nhập key Adobe...`
+                        : "Nhập key kích hoạt Adobe..."
                     }
                     className="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs text-[var(--ink)] placeholder-[var(--soft)]/50 focus:outline-none transition-all border border-[var(--line)] disabled:opacity-55 disabled:cursor-not-allowed"
                     style={{ background: "rgba(0, 0, 0, 0.45)" }}
@@ -161,7 +168,7 @@ export const AdobeSection: React.FC<AdobeSectionProps> = ({
 
                 <button
                   type="submit"
-                  disabled={isEntryLocked || loadingOtp || cooldown > 0 || !adobeOtpEmail.trim()}
+                  disabled={isEntryLocked || loadingOtp || cooldown > 0 || !adobeOtpKey.trim()}
                   className="btn-cta flex-1"
                   style={{ padding: "10px 16px" }}
                 >

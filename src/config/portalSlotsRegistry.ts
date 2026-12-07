@@ -39,7 +39,7 @@ export const PORTAL_SLOTS_REGISTRY: PortalSlotDefinition[] = [
     sub_tab_index: 1,
     sub_tab_title: "Nhận OTP",
     btn_text: "Lấy Mã OTP Adobe",
-    input_placeholder: "Nhập địa chỉ Email Adobe (VD: user@domain.com)...",
+    input_placeholder: "Nhập key kích hoạt Adobe...",
     cooldown_seconds: 30,
     assigned_services: ["fix_ades", "tinyhost"],
     enabled: true,

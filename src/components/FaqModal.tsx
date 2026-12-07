@@ -40,7 +40,7 @@ export const FaqModal: React.FC<FaqModalProps> = ({ isOpen, onClose }) => {
               • <strong>Lấy tài khoản:</strong> Nhập email đã mua hàng hoặc mã đơn hàng để xem tài khoản, mật khẩu và hạn sử dụng.
             </p>
             <p>
-              • <strong>Lấy mã OTP:</strong> Mở ứng dụng Adobe trên máy tính, nhập email tài khoản và bấm "Continue" để Adobe gửi mã. Sau đó vào trang này nhập email và bấm "Lấy Mã OTP".
+              • <strong>Lấy mã OTP:</strong> Mở ứng dụng Adobe trên máy tính, nhập email tài khoản và bấm "Continue" để Adobe gửi mã. Sau đó vào trang này nhập key Adobe và bấm "Lấy Mã OTP".
             </p>
           </div>
 
