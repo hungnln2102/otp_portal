@@ -2,7 +2,7 @@ export type MainTab = "adobe" | "netflix" | "gpt" | "two_factor";
 export type AdobeSubForm = 0 | 1 | 2; // 0: Lấy tài khoản, 1: Kiểm tra tài khoản, 2: Nhận OTP
 export type NetflixSubForm = 0 | 1 | 2 | 3; // 0: Hộ gia đình, 1: Mã 6 số, 2: OTP Đăng Nhập, 3: Lấy Mật Khẩu
 
-export type AccountStatusType = "active" | "inactive" | "not_found";
+export type AccountStatusType = "active" | "inactive" | "not_found" | "unchecked" | "unknown";
 
 export interface AccountResult {
   account: string;
@@ -13,6 +13,8 @@ export interface AccountResult {
   status?: string;
   status_type?: AccountStatusType;
   organization?: string | null;
+  profile_name?: string | null;
+  status_check_enabled?: boolean | null;
   organization_id?: string | number | null;
   team_change?: {
     previousName?: string | null;

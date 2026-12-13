@@ -40,8 +40,7 @@ interface RecoveryResult {
   outOfStock?: boolean;
   verificationUnavailable?: boolean;
   replaced?: boolean;
-  data?: Omit<AccountResult, "status_type"> & {
-    status_type?: AccountResult["status_type"] | "unknown";
+  data?: AccountResult & {
     report_status?: string;
   };
 }
@@ -474,6 +473,12 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
       )}
 
       {/* 8. Render Thẻ Trạng Thái Tài Khoản */}
+      {result?.data?.profile_name && (
+        <div className="rounded-2xl border border-[var(--line)] bg-white/[0.04] p-3.5 text-xs">
+          <p className="text-[var(--soft)]">Profile cần chọn</p>
+          <p className="mt-1 break-words font-bold text-[var(--ink)]">{result.data.profile_name}</p>
+        </div>
+      )}
       {result?.data &&
         (result.source === "yuna" ? (
           <YunaAccountResultCard
@@ -505,9 +510,11 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
               <div className="font-mono font-bold text-slate-200">{result.data.account}</div>
             )}
             <p role="status" className="text-[var(--soft)] text-[11px]">
-              Chưa xác minh được tình trạng tài khoản.
+              {result.data.status_check_enabled === false
+                ? "Không kiểm tra trạng thái."
+                : "Chưa xác minh được tình trạng tài khoản."}
             </p>
-            <button
+            {result.data.status_check_enabled !== false && <button
               type="button"
               className="btn-cta w-full"
               disabled={busy}
@@ -516,7 +523,7 @@ export const AdobeAccountRecovery: React.FC<Props> = ({
             >
               <RefreshCw className="w-3 h-3" />
               <span>Kiểm Tra Lại</span>
-            </button>
+            </button>}
           </div>
         ))}
       {otpKey && (
