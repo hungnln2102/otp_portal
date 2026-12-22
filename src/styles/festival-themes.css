@@ -243,14 +243,14 @@ body {
   --font: "Be Vietnam Pro", system-ui, sans-serif;
   --bg1: #1e1b4b;
   --bg2: #050518;
-  --ink: #fef08a;
-  --soft: rgba(254, 240, 138, 0.8);
-  --line: rgba(234, 179, 8, 0.4);
-  --accent: #facc15;
-  --panel: rgba(24, 18, 56, 0.86);
-  --btn: linear-gradient(180deg, #facc15, #ca8a04);
-  --btn-ink: #3a2200;
-  --glow: rgba(250, 204, 21, 0.45);
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.8);
+  --line: rgba(129, 140, 248, 0.28);
+  --accent: #38bdf8;
+  --panel: rgba(15, 16, 42, 0.86);
+  --btn: linear-gradient(180deg, #6366f1, #4338ca);
+  --btn-ink: #ffffff;
+  --glow: rgba(99, 102, 241, 0.42);
 }
 
 /* 2. Tết Ông Công Ông Táo */
@@ -381,16 +381,16 @@ body {
   --display: "Mavryk Display 09", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/09.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #7f1d1d;
-  --bg2: #1e0505;
-  --ink: #fef08a;
-  --soft: rgba(254, 240, 138, 0.84);
-  --line: rgba(234, 179, 8, 0.45);
-  --accent: #facc15;
-  --panel: rgba(38, 5, 5, 0.86);
-  --btn: linear-gradient(180deg, #facc15, #ca8a04);
-  --btn-ink: #3b0a06;
-  --glow: rgba(250, 204, 21, 0.5);
+  --bg1: #6b141a;
+  --bg2: #1a0406;
+  --ink: #f8fafc;
+  --soft: rgba(241, 245, 249, 0.8);
+  --line: rgba(248, 113, 113, 0.28);
+  --accent: #fbbf24;
+  --panel: rgba(36, 8, 10, 0.86);
+  --btn: linear-gradient(180deg, #ef4444, #b91c1c);
+  --btn-ink: #ffffff;
+  --glow: rgba(239, 68, 68, 0.42);
 }
 
 /* 10. Quốc Tế Lao Động 1/5 */
@@ -521,16 +521,16 @@ body {
   --display: "Mavryk Display 17", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/17.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #831843;
-  --bg2: #1f040e;
-  --ink: #fef08a;
-  --soft: rgba(254, 240, 138, 0.84);
-  --line: rgba(234, 179, 8, 0.45);
-  --accent: #facc15;
-  --panel: rgba(46, 6, 21, 0.86);
-  --btn: linear-gradient(180deg, #facc15, #ca8a04);
-  --btn-ink: #3b0a06;
-  --glow: rgba(250, 204, 21, 0.5);
+  --bg1: #70112c;
+  --bg2: #1c040b;
+  --ink: #f8fafc;
+  --soft: rgba(241, 245, 249, 0.8);
+  --line: rgba(251, 113, 133, 0.28);
+  --accent: #fbbf24;
+  --panel: rgba(40, 7, 17, 0.86);
+  --btn: linear-gradient(180deg, #e11d48, #9f1239);
+  --btn-ink: #ffffff;
+  --glow: rgba(225, 29, 72, 0.42);
 }
 
 /* 18. Tết Trung Thu (15/8 ÂL) */
@@ -595,14 +595,14 @@ body {
   --font: "Be Vietnam Pro", system-ui, sans-serif;
   --bg1: #0c4a6e;
   --bg2: #031c2c;
-  --ink: #f0fdf4;
-  --soft: rgba(240, 253, 244, 0.82);
-  --line: rgba(234, 179, 8, 0.42);
-  --accent: #facc15;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.82);
+  --line: rgba(56, 189, 248, 0.28);
+  --accent: #38bdf8;
   --panel: rgba(6, 32, 48, 0.86);
-  --btn: linear-gradient(180deg, #facc15, #ca8a04);
-  --btn-ink: #032135;
-  --glow: rgba(250, 204, 21, 0.48);
+  --btn: linear-gradient(180deg, #0ea5e9, #0369a1);
+  --btn-ink: #ffffff;
+  --glow: rgba(14, 165, 233, 0.42);
 }
 
 /* 22. Ngày Thành Lập QĐND Việt Nam 22/12 */
@@ -610,16 +610,16 @@ body {
   --display: "Mavryk Display 22", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/22.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #14532d;
-  --bg2: #041b0e;
-  --ink: #fef08a;
-  --soft: rgba(254, 240, 138, 0.84);
-  --line: rgba(234, 179, 8, 0.42);
-  --accent: #facc15;
-  --panel: rgba(8, 38, 20, 0.86);
-  --btn: linear-gradient(180deg, #facc15, #ca8a04);
-  --btn-ink: #052e16;
-  --glow: rgba(250, 204, 21, 0.48);
+  --bg1: #0f2e1d;
+  --bg2: #04120a;
+  --ink: #f8fafc;
+  --soft: rgba(226, 232, 240, 0.78);
+  --line: rgba(110, 231, 183, 0.22);
+  --accent: #34d399;
+  --panel: rgba(8, 28, 17, 0.84);
+  --btn: linear-gradient(180deg, #10b981, #047857);
+  --btn-ink: #ffffff;
+  --glow: rgba(16, 185, 129, 0.35);
 }
 
 /* 23. Đại Lễ Giáng Sinh Noel 24/12 */
