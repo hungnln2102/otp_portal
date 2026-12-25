@@ -217,18 +217,18 @@ body {
   --display: "Mavryk Display 24", "Plus Jakarta Sans", system-ui, sans-serif;
   --art: url("/assets/holidays/24.webp");
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
-  --bg1: #0b0f19;
-  --bg2: #030712;
+  --bg1: #102442;
+  --bg2: #071124;
   --ink: #f8fafc;
-  --soft: rgba(241, 245, 249, 0.78);
-  --line: rgba(239, 68, 68, 0.35);
-  --accent: #f87171;
-  --panel: rgba(15, 23, 42, 0.85);
-  --btn: linear-gradient(180deg, #ef4444, #b91c1c);
-  --btn-ink: #ffffff;
-  --glow: rgba(239, 68, 68, 0.45);
-  --lan-glow: rgba(239, 68, 68, 0.45);
-  --moon-glow: rgba(56, 189, 248, 0.4);
+  --soft: rgba(241, 245, 249, 0.88);
+  --line: rgba(34, 211, 238, 0.38);
+  --accent: #22d3ee;
+  --panel: rgba(12, 26, 48, 0.62);
+  --btn: linear-gradient(180deg, #22d3ee, #0284c7);
+  --btn-ink: #041e2e;
+  --glow: rgba(34, 211, 238, 0.42);
+  --lan-glow: rgba(34, 211, 238, 0.42);
+  --moon-glow: rgba(56, 189, 248, 0.45);
   color-scheme: dark;
 }
 
@@ -241,16 +241,16 @@ body {
   --display: "Mavryk Display 01", "Cinzel", Georgia, serif;
   --art: url("/assets/holidays/01.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #1e1b4b;
-  --bg2: #050518;
+  --bg1: #2a2868;
+  --bg2: #0d0f2e;
   --ink: #f8fafc;
-  --soft: rgba(226, 232, 240, 0.8);
-  --line: rgba(129, 140, 248, 0.28);
-  --accent: #38bdf8;
-  --panel: rgba(15, 16, 42, 0.86);
-  --btn: linear-gradient(180deg, #6366f1, #4338ca);
-  --btn-ink: #ffffff;
-  --glow: rgba(99, 102, 241, 0.42);
+  --soft: rgba(241, 245, 249, 0.88);
+  --line: rgba(237, 200, 130, 0.38);
+  --accent: #f3d285;
+  --panel: rgba(24, 26, 66, 0.60);
+  --btn: linear-gradient(180deg, #f3d285, #d49b38);
+  --btn-ink: #1e1605;
+  --glow: rgba(237, 200, 130, 0.42);
 }
 
 /* 2. Tết Ông Công Ông Táo */
@@ -258,16 +258,16 @@ body {
   --display: "Mavryk Display 02", "Playfair Display", Georgia, serif;
   --art: url("/assets/holidays/02.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #7c2d12;
-  --bg2: #1e0b04;
-  --ink: #ffedd5;
-  --soft: rgba(255, 237, 213, 0.82);
-  --line: rgba(249, 115, 22, 0.4);
-  --accent: #fb923c;
-  --panel: rgba(38, 14, 6, 0.86);
-  --btn: linear-gradient(180deg, #fb923c, #c2410c);
-  --btn-ink: #2a0800;
-  --glow: rgba(251, 146, 60, 0.45);
+  --bg1: #9a3d1a;
+  --bg2: #331308;
+  --ink: #fff4e6;
+  --soft: rgba(255, 244, 230, 0.88);
+  --line: rgba(251, 146, 60, 0.42);
+  --accent: #fdba74;
+  --panel: rgba(58, 22, 10, 0.60);
+  --btn: linear-gradient(180deg, #fb923c, #ea580c);
+  --btn-ink: #ffffff;
+  --glow: rgba(251, 146, 60, 0.42);
 }
 
 /* 3. Tết Cổ Truyền (Nguyên Đán) */
@@ -275,16 +275,16 @@ body {
   --display: "Mavryk Display 03", "Playfair Display", Georgia, serif;
   --art: url("/assets/holidays/03.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #881337;
-  --bg2: #21040a;
-  --ink: #fff4db;
-  --soft: rgba(255, 244, 219, 0.84);
-  --line: rgba(247, 201, 72, 0.42);
-  --accent: #f7c948;
-  --panel: rgba(45, 5, 12, 0.86);
-  --btn: linear-gradient(180deg, #ffd96a, #d99a1c);
-  --btn-ink: #4c050a;
-  --glow: rgba(247, 201, 72, 0.48);
+  --bg1: #a61b3d;
+  --bg2: #3b0815;
+  --ink: #fff7e6;
+  --soft: rgba(255, 247, 230, 0.88);
+  --line: rgba(251, 207, 94, 0.44);
+  --accent: #ffd66b;
+  --panel: rgba(68, 12, 24, 0.60);
+  --btn: linear-gradient(180deg, #ffe07d, #e59f1f);
+  --btn-ink: #4a080d;
+  --glow: rgba(255, 214, 107, 0.44);
 }
 
 /* 4. Lễ Tình Nhân Valentine */
@@ -292,16 +292,16 @@ body {
   --display: "Mavryk Display 04", "Cormorant Garamond", Georgia, serif;
   --art: url("/assets/holidays/04.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #500724;
-  --bg2: #19020b;
-  --ink: #ffe4e6;
-  --soft: rgba(255, 228, 230, 0.85);
-  --line: rgba(244, 63, 94, 0.42);
-  --accent: #fb7185;
-  --panel: rgba(43, 4, 18, 0.86);
+  --bg1: #7d1441;
+  --bg2: #2d0719;
+  --ink: #fff0f3;
+  --soft: rgba(255, 240, 243, 0.90);
+  --line: rgba(251, 113, 133, 0.44);
+  --accent: #ff9bb0;
+  --panel: rgba(64, 12, 34, 0.58);
   --btn: linear-gradient(180deg, #fb7185, #e11d48);
   --btn-ink: #ffffff;
-  --glow: rgba(251, 113, 133, 0.48);
+  --glow: rgba(251, 113, 133, 0.42);
 }
 
 /* 5. Tết Nguyên Tiêu (Rằm Tháng Giêng) */
@@ -309,16 +309,16 @@ body {
   --display: "Mavryk Display 05", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/05.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #4c1d95;
-  --bg2: #130728;
+  --bg1: #4c2a85;
+  --bg2: #1c103a;
   --ink: #fdf4ff;
-  --soft: rgba(253, 244, 255, 0.82);
-  --line: rgba(216, 180, 254, 0.4);
-  --accent: #e9d5ff;
-  --panel: rgba(30, 10, 60, 0.86);
-  --btn: linear-gradient(180deg, #c084fc, #9333ea);
-  --btn-ink: #ffffff;
-  --glow: rgba(192, 132, 252, 0.45);
+  --soft: rgba(253, 244, 255, 0.88);
+  --line: rgba(243, 210, 140, 0.42);
+  --accent: #f7d996;
+  --panel: rgba(42, 20, 78, 0.60);
+  --btn: linear-gradient(180deg, #f7d996, #d99b32);
+  --btn-ink: #2c1404;
+  --glow: rgba(243, 210, 140, 0.42);
 }
 
 /* 6. Quốc Tế Phụ Nữ 8/3 */
@@ -326,16 +326,16 @@ body {
   --display: "Mavryk Display 06", "Cormorant Garamond", Georgia, serif;
   --art: url("/assets/holidays/06.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #581c87;
-  --bg2: #1a052e;
-  --ink: #faf5ff;
-  --soft: rgba(250, 245, 255, 0.85);
-  --line: rgba(232, 121, 249, 0.42);
-  --accent: #f0abfc;
-  --panel: rgba(35, 8, 62, 0.86);
+  --bg1: #762d9e;
+  --bg2: #2b0f42;
+  --ink: #fdf4ff;
+  --soft: rgba(253, 244, 255, 0.90);
+  --line: rgba(240, 171, 252, 0.42);
+  --accent: #f5bdfc;
+  --panel: rgba(56, 20, 82, 0.58);
   --btn: linear-gradient(180deg, #e879f9, #c026d3);
   --btn-ink: #ffffff;
-  --glow: rgba(232, 121, 249, 0.45);
+  --glow: rgba(232, 121, 249, 0.42);
 }
 
 /* 7. Tết Hàn Thực */
@@ -343,16 +343,16 @@ body {
   --display: "Mavryk Display 07", "Playfair Display", Georgia, serif;
   --art: url("/assets/holidays/07.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #134e4a;
-  --bg2: #041a18;
-  --ink: #ccfbf1;
-  --soft: rgba(204, 251, 241, 0.82);
-  --line: rgba(45, 212, 191, 0.4);
-  --accent: #5eead4;
-  --panel: rgba(7, 34, 32, 0.86);
+  --bg1: #1a6b63;
+  --bg2: #092c29;
+  --ink: #ecfdf5;
+  --soft: rgba(236, 253, 245, 0.88);
+  --line: rgba(94, 234, 212, 0.42);
+  --accent: #7bf0dc;
+  --panel: rgba(14, 52, 48, 0.58);
   --btn: linear-gradient(180deg, #5eead4, #0d9488);
   --btn-ink: #042f2e;
-  --glow: rgba(94, 234, 212, 0.45);
+  --glow: rgba(94, 234, 212, 0.40);
 }
 
 /* 8. Giỗ Tổ Hùng Vương */
@@ -360,16 +360,16 @@ body {
   --display: "Mavryk Display 08", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/08.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #701410;
-  --bg2: #1a0302;
-  --ink: #f6ecd4;
-  --soft: rgba(246, 236, 212, 0.84);
+  --bg1: #85221a;
+  --bg2: #2d0b08;
+  --ink: #fbf2db;
+  --soft: rgba(251, 242, 219, 0.88);
   --line: rgba(227, 176, 75, 0.42);
-  --accent: #e3b04b;
-  --panel: rgba(36, 6, 5, 0.86);
+  --accent: #edc166;
+  --panel: rgba(54, 15, 11, 0.60);
   --btn: linear-gradient(180deg, #f6dc9a, #d29a2f);
   --btn-ink: #3b0a06;
-  --glow: rgba(227, 176, 75, 0.45);
+  --glow: rgba(227, 176, 75, 0.42);
 }
 
 /* ========================================================================== */
@@ -381,16 +381,16 @@ body {
   --display: "Mavryk Display 09", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/09.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #6b141a;
-  --bg2: #1a0406;
-  --ink: #f8fafc;
-  --soft: rgba(241, 245, 249, 0.8);
-  --line: rgba(248, 113, 113, 0.28);
-  --accent: #fbbf24;
-  --panel: rgba(36, 8, 10, 0.86);
-  --btn: linear-gradient(180deg, #ef4444, #b91c1c);
+  --bg1: #961e26;
+  --bg2: #34090d;
+  --ink: #ffffff;
+  --soft: rgba(255, 245, 245, 0.88);
+  --line: rgba(251, 191, 36, 0.40);
+  --accent: #fcd34d;
+  --panel: rgba(58, 12, 16, 0.58);
+  --btn: linear-gradient(180deg, #ef4444, #dc2626);
   --btn-ink: #ffffff;
-  --glow: rgba(239, 68, 68, 0.42);
+  --glow: rgba(251, 191, 36, 0.40);
 }
 
 /* 10. Quốc Tế Lao Động 1/5 */
@@ -398,16 +398,16 @@ body {
   --display: "Mavryk Display 10", "Plus Jakarta Sans", system-ui, sans-serif;
   --art: url("/assets/holidays/10.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #92400e;
-  --bg2: #240e02;
-  --ink: #fef3c7;
-  --soft: rgba(254, 243, 199, 0.82);
-  --line: rgba(245, 158, 11, 0.4);
-  --accent: #fbbf24;
-  --panel: rgba(42, 18, 3, 0.86);
+  --bg1: #b05414;
+  --bg2: #381805;
+  --ink: #fff7db;
+  --soft: rgba(255, 247, 219, 0.88);
+  --line: rgba(251, 191, 36, 0.42);
+  --accent: #fcd34d;
+  --panel: rgba(62, 28, 8, 0.58);
   --btn: linear-gradient(180deg, #fbbf24, #d97706);
   --btn-ink: #291202;
-  --glow: rgba(251, 191, 36, 0.45);
+  --glow: rgba(251, 191, 36, 0.42);
 }
 
 /* 11. Đại Lễ Phật Đản (Vesak) */
@@ -415,16 +415,16 @@ body {
   --display: "Mavryk Display 11", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/11.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #78350f;
-  --bg2: #1a0a02;
+  --bg1: #8c4820;
+  --bg2: #2e1508;
   --ink: #fffbeb;
-  --soft: rgba(255, 251, 235, 0.85);
-  --line: rgba(251, 191, 36, 0.42);
+  --soft: rgba(255, 251, 235, 0.88);
+  --line: rgba(244, 197, 214, 0.42);
   --accent: #fde68a;
-  --panel: rgba(38, 16, 4, 0.86);
+  --panel: rgba(56, 26, 14, 0.58);
   --btn: linear-gradient(180deg, #fde68a, #d97706);
   --btn-ink: #3b1802;
-  --glow: rgba(253, 230, 138, 0.48);
+  --glow: rgba(253, 230, 138, 0.44);
 }
 
 /* 12. Quốc Tế Thiếu Nhi 1/6 */
@@ -432,16 +432,16 @@ body {
   --display: "Mavryk Display 12", "Lobster", cursive, sans-serif;
   --art: url("/assets/holidays/12.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #0369a1;
-  --bg2: #021a29;
-  --ink: #e0f2fe;
-  --soft: rgba(224, 242, 254, 0.85);
-  --line: rgba(56, 189, 248, 0.4);
-  --accent: #38bdf8;
-  --panel: rgba(5, 34, 53, 0.86);
+  --bg1: #0c82bd;
+  --bg2: #062f4a;
+  --ink: #f0f9ff;
+  --soft: rgba(240, 249, 255, 0.90);
+  --line: rgba(125, 211, 252, 0.44);
+  --accent: #7dd3fc;
+  --panel: rgba(10, 52, 82, 0.56);
   --btn: linear-gradient(180deg, #38bdf8, #0284c7);
-  --btn-ink: #04253a;
-  --glow: rgba(56, 189, 248, 0.45);
+  --btn-ink: #ffffff;
+  --glow: rgba(56, 189, 248, 0.42);
 }
 
 /* 13. Tết Đoan Ngọ (5/5 ÂL) */
@@ -449,16 +449,16 @@ body {
   --display: "Mavryk Display 13", "Playfair Display", Georgia, serif;
   --art: url("/assets/holidays/13.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #14532d;
-  --bg2: #04190d;
-  --ink: #dcfce7;
-  --soft: rgba(220, 252, 231, 0.82);
-  --line: rgba(74, 222, 128, 0.4);
+  --bg1: #1b6e3c;
+  --bg2: #082916;
+  --ink: #ecfdf5;
+  --soft: rgba(236, 253, 245, 0.88);
+  --line: rgba(134, 239, 172, 0.42);
   --accent: #86efac;
-  --panel: rgba(8, 38, 20, 0.86);
-  --btn: linear-gradient(180deg, #86efac, #16a34a);
+  --panel: rgba(14, 54, 30, 0.58);
+  --btn: linear-gradient(180deg, #4ade80, #16a34a);
   --btn-ink: #052e16;
-  --glow: rgba(134, 239, 172, 0.45);
+  --glow: rgba(134, 239, 172, 0.42);
 }
 
 /* 14. Ngày Gia Đình Việt Nam */
@@ -466,16 +466,16 @@ body {
   --display: "Mavryk Display 14", "Plus Jakarta Sans", system-ui, sans-serif;
   --art: url("/assets/holidays/14.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #1e3a8a;
-  --bg2: #060e24;
-  --ink: #dbeafe;
-  --soft: rgba(219, 234, 254, 0.82);
-  --line: rgba(96, 165, 250, 0.4);
+  --bg1: #2850b0;
+  --bg2: #0c1b45;
+  --ink: #eff6ff;
+  --soft: rgba(239, 246, 255, 0.88);
+  --line: rgba(147, 197, 253, 0.42);
   --accent: #93c5fd;
-  --panel: rgba(10, 24, 64, 0.86);
+  --panel: rgba(18, 38, 92, 0.58);
   --btn: linear-gradient(180deg, #60a5fa, #2563eb);
-  --btn-ink: #081d4a;
-  --glow: rgba(96, 165, 250, 0.45);
+  --btn-ink: #ffffff;
+  --glow: rgba(96, 165, 250, 0.42);
 }
 
 /* ========================================================================== */
@@ -487,16 +487,16 @@ body {
   --display: "Mavryk Display 15", "Cormorant Garamond", Georgia, serif;
   --art: url("/assets/holidays/15.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #2e1065;
-  --bg2: #0b031c;
-  --ink: #ede9fe;
-  --soft: rgba(237, 233, 254, 0.84);
-  --line: rgba(167, 139, 250, 0.42);
-  --accent: #c4b5fd;
-  --panel: rgba(22, 7, 52, 0.86);
+  --bg1: #47218a;
+  --bg2: #160933;
+  --ink: #f5f3ff;
+  --soft: rgba(245, 243, 255, 0.88);
+  --line: rgba(196, 181, 253, 0.44);
+  --accent: #d8b4fe;
+  --panel: rgba(34, 16, 72, 0.58);
   --btn: linear-gradient(180deg, #a78bfa, #7c3aed);
-  --btn-ink: #1e0942;
-  --glow: rgba(167, 139, 250, 0.48);
+  --btn-ink: #ffffff;
+  --glow: rgba(196, 181, 253, 0.44);
 }
 
 /* 16. Đại Lễ Vu Lan Báo Hiếu */
@@ -504,16 +504,16 @@ body {
   --display: "Mavryk Display 16", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/16.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #701a75;
-  --bg2: #1e0420;
-  --ink: #fae8ff;
-  --soft: rgba(250, 232, 255, 0.84);
-  --line: rgba(232, 121, 249, 0.4);
-  --accent: #f0abfc;
-  --panel: rgba(45, 8, 48, 0.86);
-  --btn: linear-gradient(180deg, #f0abfc, #a21caf);
-  --btn-ink: #2b042e;
-  --glow: rgba(240, 171, 252, 0.45);
+  --bg1: #8a288c;
+  --bg2: #2d0b30;
+  --ink: #fdf4ff;
+  --soft: rgba(253, 244, 255, 0.88);
+  --line: rgba(240, 171, 252, 0.42);
+  --accent: #f5c2e7;
+  --panel: rgba(58, 16, 62, 0.58);
+  --btn: linear-gradient(180deg, #f0abfc, #c026d3);
+  --btn-ink: #ffffff;
+  --glow: rgba(240, 171, 252, 0.42);
 }
 
 /* 17. Đại Lễ Quốc Khánh 2/9 */
@@ -521,16 +521,16 @@ body {
   --display: "Mavryk Display 17", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/17.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #70112c;
-  --bg2: #1c040b;
-  --ink: #f8fafc;
-  --soft: rgba(241, 245, 249, 0.8);
-  --line: rgba(251, 113, 133, 0.28);
-  --accent: #fbbf24;
-  --panel: rgba(40, 7, 17, 0.86);
-  --btn: linear-gradient(180deg, #e11d48, #9f1239);
+  --bg1: #941939;
+  --bg2: #300713;
+  --ink: #fff7ed;
+  --soft: rgba(255, 247, 237, 0.88);
+  --line: rgba(251, 191, 36, 0.42);
+  --accent: #fcd34d;
+  --panel: rgba(58, 12, 26, 0.58);
+  --btn: linear-gradient(180deg, #f43f5e, #be123c);
   --btn-ink: #ffffff;
-  --glow: rgba(225, 29, 72, 0.42);
+  --glow: rgba(251, 191, 36, 0.42);
 }
 
 /* 18. Tết Trung Thu (15/8 ÂL) */
@@ -538,16 +538,16 @@ body {
   --display: "Mavryk Display 18", "Lobster", Georgia, serif;
   --art: url("/assets/holidays/18.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #35135c;
-  --bg2: #0e0422;
-  --ink: #fff0d8;
-  --soft: rgba(255, 240, 216, 0.84);
-  --line: rgba(255, 169, 77, 0.42);
-  --accent: #ffa94d;
-  --panel: rgba(32, 10, 60, 0.86);
-  --btn: linear-gradient(180deg, #ffb25e, #ec7f1c);
+  --bg1: #4c237d;
+  --bg2: #180a33;
+  --ink: #fff5e1;
+  --soft: rgba(255, 245, 225, 0.88);
+  --line: rgba(255, 180, 90, 0.44);
+  --accent: #ffb866;
+  --panel: rgba(42, 18, 72, 0.58);
+  --btn: linear-gradient(180deg, #ffb25e, #ea7815);
   --btn-ink: #2a0d00;
-  --glow: rgba(255, 169, 77, 0.48);
+  --glow: rgba(255, 178, 94, 0.44);
 }
 
 /* 19. Ngày Phụ Nữ Việt Nam 20/10 */
@@ -555,16 +555,16 @@ body {
   --display: "Mavryk Display 19", "Cormorant Garamond", Georgia, serif;
   --art: url("/assets/holidays/19.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #4a1232;
-  --bg2: #180310;
+  --bg1: #701d4b;
+  --bg2: #28081a;
   --ink: #fff0f6;
-  --soft: rgba(255, 240, 246, 0.85);
-  --line: rgba(255, 140, 185, 0.4);
-  --accent: #ff85b3;
-  --panel: rgba(38, 6, 25, 0.86);
-  --btn: linear-gradient(180deg, #ff85b3, #d94179);
+  --soft: rgba(255, 240, 246, 0.90);
+  --line: rgba(255, 140, 185, 0.42);
+  --accent: #ff99c2;
+  --panel: rgba(54, 14, 36, 0.58);
+  --btn: linear-gradient(180deg, #ff85b3, #e11d74);
   --btn-ink: #ffffff;
-  --glow: rgba(255, 133, 179, 0.45);
+  --glow: rgba(255, 133, 179, 0.42);
 }
 
 /* ========================================================================== */
@@ -576,16 +576,16 @@ body {
   --display: "Mavryk Display 20", "Cinzel", Georgia, serif;
   --art: url("/assets/holidays/20.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #1c0b2e;
-  --bg2: #06020d;
-  --ink: #faebdc;
-  --soft: rgba(250, 235, 220, 0.8);
-  --line: rgba(255, 120, 30, 0.42);
-  --accent: #ff7518;
-  --panel: rgba(18, 6, 28, 0.86);
-  --btn: linear-gradient(180deg, #ff8c3b, #d95507);
-  --btn-ink: #1a0500;
-  --glow: rgba(255, 120, 30, 0.48);
+  --bg1: #321652;
+  --bg2: #110620;
+  --ink: #fff3e6;
+  --soft: rgba(255, 243, 230, 0.88);
+  --line: rgba(255, 138, 48, 0.44);
+  --accent: #ff9238;
+  --panel: rgba(34, 14, 52, 0.60);
+  --btn: linear-gradient(180deg, #ff9642, #ea580c);
+  --btn-ink: #ffffff;
+  --glow: rgba(255, 138, 48, 0.44);
 }
 
 /* 21. Ngày Nhà Giáo Việt Nam 20/11 */
@@ -593,16 +593,16 @@ body {
   --display: "Mavryk Display 21", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/21.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #0c4a6e;
-  --bg2: #031c2c;
-  --ink: #f8fafc;
-  --soft: rgba(226, 232, 240, 0.82);
-  --line: rgba(56, 189, 248, 0.28);
-  --accent: #38bdf8;
-  --panel: rgba(6, 32, 48, 0.86);
-  --btn: linear-gradient(180deg, #0ea5e9, #0369a1);
+  --bg1: #0e6394;
+  --bg2: #062a42;
+  --ink: #f0f9ff;
+  --soft: rgba(240, 249, 255, 0.88);
+  --line: rgba(125, 211, 252, 0.40);
+  --accent: #7dd3fc;
+  --panel: rgba(12, 46, 70, 0.58);
+  --btn: linear-gradient(180deg, #38bdf8, #0284c7);
   --btn-ink: #ffffff;
-  --glow: rgba(14, 165, 233, 0.42);
+  --glow: rgba(56, 189, 248, 0.42);
 }
 
 /* 22. Ngày Thành Lập QĐND Việt Nam 22/12 */
@@ -610,16 +610,16 @@ body {
   --display: "Mavryk Display 22", "Noto Serif Display", Georgia, serif;
   --art: url("/assets/holidays/22.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #0f2e1d;
-  --bg2: #04120a;
-  --ink: #f8fafc;
-  --soft: rgba(226, 232, 240, 0.78);
-  --line: rgba(110, 231, 183, 0.22);
-  --accent: #34d399;
-  --panel: rgba(8, 28, 17, 0.84);
-  --btn: linear-gradient(180deg, #10b981, #047857);
-  --btn-ink: #ffffff;
-  --glow: rgba(16, 185, 129, 0.35);
+  --bg1: #1c4e32;
+  --bg2: #091f13;
+  --ink: #f0fdf4;
+  --soft: rgba(240, 253, 244, 0.88);
+  --line: rgba(216, 204, 142, 0.36);
+  --accent: #6ee7b7;
+  --panel: rgba(16, 44, 28, 0.58);
+  --btn: linear-gradient(180deg, #34d399, #059669);
+  --btn-ink: #042417;
+  --glow: rgba(52, 211, 153, 0.38);
 }
 
 /* 23. Đại Lễ Giáng Sinh Noel 24/12 */
@@ -627,16 +627,84 @@ body {
   --display: "Mavryk Display 23", "Playfair Display", Georgia, serif;
   --art: url("/assets/holidays/23.webp");
   --font: "Be Vietnam Pro", system-ui, sans-serif;
-  --bg1: #0a2618;
-  --bg2: #020f09;
-  --ink: #eafaf1;
-  --soft: rgba(234, 250, 241, 0.85);
-  --line: rgba(235, 87, 87, 0.42);
-  --accent: #eb5757;
-  --panel: rgba(6, 24, 15, 0.86);
-  --btn: linear-gradient(180deg, #f05454, #bd2121);
+  --bg1: #154730;
+  --bg2: #082015;
+  --ink: #f0fdf6;
+  --soft: rgba(240, 253, 246, 0.90);
+  --line: rgba(239, 207, 145, 0.42);
+  --accent: #f3c877;
+  --panel: rgba(14, 46, 30, 0.58);
+  --btn: linear-gradient(180deg, #ef5350, #c62828);
   --btn-ink: #ffffff;
-  --glow: rgba(235, 87, 87, 0.48);
+  --glow: rgba(243, 200, 119, 0.40);
+}
+
+/* ========================================================================== */
+/* KHỐI 5: 4 MÙA ANIME CINEMATIC                                              */
+/* ========================================================================== */
+
+[data-theme="season-spring"] {
+  --display: "Mavryk Display 03", "Playfair Display", Georgia, serif;
+  --art: url("/assets/holidays/spring.webp");
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --bg1: #6b2448;
+  --bg2: #240c19;
+  --ink: #fff5f8;
+  --soft: rgba(255, 245, 248, 0.90);
+  --line: rgba(244, 168, 192, 0.42);
+  --accent: #f9b4cb;
+  --panel: rgba(54, 18, 38, 0.56);
+  --btn: linear-gradient(180deg, #f472b6, #db2777);
+  --btn-ink: #ffffff;
+  --glow: rgba(244, 168, 192, 0.42);
+}
+
+[data-theme="season-summer"] {
+  --display: "Mavryk Display 12", "Plus Jakarta Sans", system-ui, sans-serif;
+  --art: url("/assets/holidays/summer.webp");
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --bg1: #0e606b;
+  --bg2: #062830;
+  --ink: #ecfeff;
+  --soft: rgba(236, 254, 255, 0.90);
+  --line: rgba(127, 215, 210, 0.42);
+  --accent: #7fd7d2;
+  --panel: rgba(10, 48, 56, 0.56);
+  --btn: linear-gradient(180deg, #2dd4bf, #0d9488);
+  --btn-ink: #042f2e;
+  --glow: rgba(127, 215, 210, 0.42);
+}
+
+[data-theme="season-autumn"] {
+  --display: "Mavryk Display 18", "Playfair Display", Georgia, serif;
+  --art: url("/assets/holidays/autumn.webp");
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --bg1: #7a3818;
+  --bg2: #2b1207;
+  --ink: #fff7ed;
+  --soft: rgba(255, 247, 237, 0.90);
+  --line: rgba(233, 170, 104, 0.42);
+  --accent: #f3b875;
+  --panel: rgba(54, 24, 12, 0.58);
+  --btn: linear-gradient(180deg, #fb923c, #d97706);
+  --btn-ink: #ffffff;
+  --glow: rgba(233, 170, 104, 0.42);
+}
+
+[data-theme="season-winter"] {
+  --display: "Mavryk Display 23", "Playfair Display", Georgia, serif;
+  --art: url("/assets/holidays/winter.webp");
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --bg1: #16446b;
+  --bg2: #081c30;
+  --ink: #f0f9ff;
+  --soft: rgba(240, 249, 255, 0.90);
+  --line: rgba(159, 213, 239, 0.42);
+  --accent: #a5dcf7;
+  --panel: rgba(14, 38, 62, 0.56);
+  --btn: linear-gradient(180deg, #60a5fa, #2563eb);
+  --btn-ink: #ffffff;
+  --glow: rgba(159, 213, 239, 0.42);
 }
 
 /* ========================================================================== */
@@ -646,7 +714,7 @@ body {
   font-family: var(--font, "Plus Jakarta Sans", sans-serif);
   color: var(--ink);
   background-image:
-    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.78) 100%),
+    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.42) 100%),
     linear-gradient(180deg, var(--bg1), var(--bg2)) !important;
   background-color: var(--bg2) !important;
   position: relative;
@@ -839,7 +907,7 @@ body {
   place-items: center;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .festival-title-stage::before,
@@ -852,14 +920,13 @@ body {
 
 .festival-title-stage::before {
   z-index: -2;
-  width: min(88%, 620px);
-  aspect-ratio: 2.8;
+  width: min(100%, 680px);
+  height: 160px;
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse, var(--glow) 0%, transparent 68%);
-  filter: blur(22px);
-  opacity: 0.58;
+  background: radial-gradient(ellipse at center, var(--glow) 0%, transparent 62%);
+  opacity: 0.42;
 }
 
 .festival-title-stage::after {
@@ -1127,19 +1194,34 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 2;
-  background: linear-gradient(90deg, rgba(9, 10, 25, 0.25) 0%, rgba(17, 16, 36, 0.72) 35%, rgba(17, 16, 36, 0.72) 65%, rgba(9, 10, 25, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(9, 12, 24, 0.06) 0%, rgba(12, 14, 28, 0.34) 34%, rgba(12, 14, 28, 0.34) 66%, rgba(9, 12, 24, 0.06) 100%);
 }
 
-@media (max-width: 768px), (orientation: portrait) {
+@media (max-aspect-ratio: 17/20) {
   .festival-art-ambient {
-    display: block;
+    display: none;
   }
   .festival-art-layer {
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
-    background-position: center top;
+    background-position: center center;
   }
   .festival-art-shade {
-    background: linear-gradient(180deg, rgba(9, 10, 25, 0.15) 0%, rgba(17, 16, 36, 0.55) 25%, rgba(17, 16, 36, 0.68) 75%, rgba(9, 10, 25, 0.4) 100%);
+    background: linear-gradient(180deg, rgba(9, 12, 24, 0.08) 0%, rgba(12, 14, 28, 0.24) 28%, rgba(12, 14, 28, 0.36) 72%, rgba(9, 12, 24, 0.2) 100%);
+  }
+}
+
+@media (max-height: 680px) {
+  .festival-title-stage {
+    min-height: clamp(54px, 9vh, 84px);
+    padding: 6px 16px 10px;
+    margin-bottom: 2px;
+  }
+  .festival-title-stage__title {
+    font-size: clamp(1.6rem, 3.8vw, 2.75rem);
+  }
+  .festival-title-stage__subtitle {
+    margin-top: 4px;
+    font-size: clamp(0.7rem, 1.1vw, 0.88rem);
   }
 }
